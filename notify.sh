@@ -1,8 +1,12 @@
 #!/bin/bash
 
-# Read Claude's notification message from stdin JSON
-HOOK_INPUT=$(cat)
-MESSAGE=$(echo "$HOOK_INPUT" | jq -r '.message // "Needs your attention"')
+# Read Claude's notification message from argument or stdin JSON
+if [ -n "$1" ]; then
+    MESSAGE="$1"
+else
+    HOOK_INPUT=$(cat)
+    MESSAGE=$(echo "$HOOK_INPUT" | jq -r '.message // "Needs your attention"')
+fi
 
 # Git branch
 GIT_BRANCH=$(git -C "$PWD" branch --show-current 2>/dev/null)
@@ -28,4 +32,5 @@ done
   -title "Claude Code" \
   -subtitle "$SUBTITLE" \
   -message "$MESSAGE" \
+  -group "$TTY_PATH" \
   -execute "focus_terminal.sh $TTY_PATH"

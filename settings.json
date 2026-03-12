@@ -18,6 +18,17 @@
          }
        ]
      }
-   ]
+   ],
+   "Stop": [
+       {
+         "matcher": "",
+         "hooks": [
+           {
+             "type": "command",
+             "command": "/notify.sh 'Claude has finished his/their task.'"
+           }
+         ]
+       }
+     ]
  }
 }
