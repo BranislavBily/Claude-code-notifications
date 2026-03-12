@@ -1,0 +1,23 @@
+{
+  "env": {
+    
+  },
+  "permissions": {
+    
+  },
+  "enabledPlugins": {
+  },
+ "hooks": {
+   "Notification": [
+     {
+       "matcher": "",
+       "hooks": [
+         {
+           "type": "command",
+           "command": "/notify.sh"
+         }
+       ]
+     }
+   ]
+ }
+}
